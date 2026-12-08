@@ -32,7 +32,7 @@ Format patches from upstream repo:
 
     refpolicy $ git -C "${REFPOLGIT}" fetch origin
     refpolicy $ cd "${REFPOLGIT}" && rm -f ./0*.patch # cleanup any previous patches
-    refpolicy $ git -C "${REFPOLGIT}" format-patch $(cat ${HARDENEDREFPOL}/gentoo/STATE)..origin/HEAD
+    refpolicy $ git -C "${REFPOLGIT}" format-patch --no-cover-letter $(cat ${HARDENEDREFPOL}/gentoo/STATE)..origin/HEAD
 
 Apply all the patches to our repo:
 
