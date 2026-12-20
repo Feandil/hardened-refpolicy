@@ -1077,7 +1077,6 @@ ifdef(`distro_redhat',`
 	# during device initialization:
 	dev_create_generic_dirs(initrc_t)
 	dev_rwx_zero(initrc_t)
-	storage_raw_read_fixed_disk(initrc_t)
 	storage_raw_write_fixed_disk(initrc_t)
 
 	files_create_boot_dirs(initrc_t)
@@ -1232,6 +1231,9 @@ ifdef(`init_systemd',`
 
 	# lvm2-activation-generator checks file labels
 	seutil_read_file_contexts(initrc_t)
+
+	# Allow systemd-cryptsetup to read disks
+	storage_raw_read_fixed_disk(initrc_t)
 
 	systemd_start_power_units(initrc_t)
 	systemd_watch_networkd_runtime_dirs(initrc_t)
