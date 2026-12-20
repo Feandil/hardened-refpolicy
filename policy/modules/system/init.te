@@ -1234,6 +1234,7 @@ ifdef(`init_systemd',`
 	# Allow systemd-cryptsetup to set up encrypted swaps
 	storage_raw_read_fixed_disk(initrc_t)
 	storage_raw_write_fixed_disk(initrc_t)
+	allow initrc_t self:sem create_sem_perms;
 
 	systemd_start_power_units(initrc_t)
 	systemd_watch_networkd_runtime_dirs(initrc_t)
