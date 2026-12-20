@@ -319,6 +319,8 @@ ifdef(`init_systemd',`
 	allow init_t init_runtime_t:chr_file { create_chr_file_perms relabelto };
 	allow init_t init_runtime_t:fifo_file { create_fifo_file_perms relabelto };
 
+	allow init_t systemd_unit_t:{ dir lnk_file } relabelto;
+
 	allow init_t systemprocess:process { dyntransition siginh };
 	allow init_t systemprocess:unix_stream_socket create_stream_socket_perms;
 	allow init_t systemprocess:unix_dgram_socket create_socket_perms;
